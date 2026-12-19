@@ -178,7 +178,7 @@ main>.sec{background-image:radial-gradient(circle at 100% 0,#ffd21f2e,transparen
 @media(max-width:700px){.sec{padding:36px 0}#steps{padding:36px 0 44px!important}.cars,.rev,.adv,.tm,.pp,.gl,.ins,.fg{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.sg{opacity:.09;width:90px}.top{gap:12px}.ib{flex:1 1 100%}.rc{flex-direction:column}.ask,.ins{padding:22px}.tab{padding:10px 14px}.price{font-size:36px}}
 
 /* знаки: по одному, у заголовка секции */
-.sg{position:absolute;top:0;right:0;width:clamp(56px,8vw,92px);transform:rotate(8deg);filter:drop-shadow(0 8px 14px #0003);pointer-events:none;z-index:2}
+.sg{position:absolute;top:0;right:0;width:clamp(56px,8vw,92px);transform:rotate(8deg);pointer-events:none;z-index:2}
 *:has(>.sg){position:relative}*:has(>.sg)>h1,*:has(>.sg)>h2{padding-right:clamp(70px,10vw,112px)}
 /* первый экран = высота окна */
 :root{--hdr:150px}.h2,.hh{min-height:max(520px,calc(100svh - var(--hdr)))}.ht{top:50%;transform:translateY(-50%)}
@@ -220,10 +220,17 @@ details p{margin:12px 0 0}details[open] p{animation:fd .5s ease}@keyframes fd{fr
 @media(prefers-reduced-motion:reduce){.js .band .w,.pill,.call,.orb,.h2 .road,#steps:after{animation:none!important}.car{animation:drive 1.6s ease-out!important}.js .rv{opacity:1;transform:none;transition:none}}
 
 /* ===== v4 ===== */
-.top{max-width:none;margin:0;padding-left:max(20px,calc((100% - 1180px)/2 + 20px));padding-right:20px}
-@media(max-width:1260px){.top{flex-wrap:wrap}}
 .o2{top:auto;left:auto;right:6%;bottom:11%}
 .car{animation:drive .6s cubic-bezier(.2,.8,.2,1),bob 4.5s ease-in-out .6s infinite}
 @keyframes drive{from{opacity:0;transform:translate(110px,var(--cy)) scaleX(-1)}to{opacity:1;transform:translate(0,var(--cy)) scaleX(-1)}}
 @keyframes bob{0%,100%{transform:translate(0,var(--cy)) scaleX(-1) rotate(0)}50%{transform:translate(0,calc(var(--cy) - 6px)) scaleX(-1) rotate(.3deg)}}
 @media(prefers-reduced-motion:reduce){.car{animation:drive .6s ease-out!important}}
+
+/* ===== v5 ===== */
+.top{max-width:1180px;margin:0 auto;padding:12px 20px;gap:12px;flex-wrap:nowrap}
+.lg{font-size:19px}.lg img{height:38px}.lg b{font-size:17px;padding:7px 9px}
+.ib{flex:0 1 auto;min-width:0}.ib span{min-width:0}.ib b{white-space:normal}.ib i{width:36px;height:36px}
+.rc{flex:none;margin-left:auto}.call{padding:10px 18px}
+@media(max-width:1200px){.top{flex-wrap:wrap}}
+/* машина реагирует на мышь */
+.car{translate:calc(var(--sy,0)*-.22px + var(--mx,0)*9px) calc(var(--my,0)*5px);rotate:calc(var(--mx,0)*1deg);transition:translate .5s ease-out,rotate .5s ease-out}
