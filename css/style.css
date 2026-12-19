@@ -234,3 +234,12 @@ details p{margin:12px 0 0}details[open] p{animation:fd .5s ease}@keyframes fd{fr
 @media(max-width:1200px){.top{flex-wrap:wrap}}
 /* машина реагирует на мышь */
 .car{translate:calc(var(--sy,0)*-.22px + var(--mx,0)*9px) calc(var(--my,0)*5px);rotate:calc(var(--mx,0)*1deg);transition:translate .5s ease-out,rotate .5s ease-out}
+
+/* ===== окно «уходите?» ===== */
+.xd{max-width:460px;text-align:center;overflow:visible;padding-top:30px}
+.xd[open]{animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}.xd::backdrop{background:#000b;backdrop-filter:blur(3px);animation:fade .3s}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}}
+.xs{width:84px;height:84px;margin:-72px auto 10px;filter:drop-shadow(0 8px 12px #0004);animation:fl 5s ease-in-out infinite}
+.xd h3{font-size:26px;margin-bottom:10px}.xd p{margin:0 0 16px}
+.xc{position:absolute;right:14px;top:8px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer;color:#111;transition:transform .3s ease}.xc:hover{transform:rotate(90deg)}
+.xl{display:flex;gap:8px;font-size:12px;text-align:left;margin-bottom:12px;align-items:flex-start}.xl input{width:auto;margin:2px 0 0}.xd .btn{width:100%}

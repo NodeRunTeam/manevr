@@ -80,3 +80,17 @@ if(!('IntersectionObserver' in window))return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
 d.querySelectorAll('main h1,main h2,.card,.box,.it,.big,.ins,.ask,details,.gl img,.pp .card').forEach(function(e){
 if(e.closest('.h2,.panel,#left,#qz,dialog,#vp'))return;e.classList.add('rv');e.style.setProperty('--d',([].indexOf.call(e.parentNode.children,e)%5*.09)+'s');io.observe(e)})})();
+
+/* ===== окно при уходе со страницы ===== */
+(function(){var m=$('exd');if(m===DM||!m.showModal)return;var t0=Date.now(),D=864e5;
+function set(n){try{localStorage.setItem('xd',Date.now()+n*D)}catch(e){}}
+function ok(){try{if(sessionStorage.getItem('xs'))return 0;if(Date.now()<(+localStorage.getItem('xd')||0))return 0}catch(e){}return 1}
+function show(){if(!ok()||Date.now()-t0<5000||document.querySelector('dialog[open]'))return;try{sessionStorage.setItem('xs','1')}catch(e){}m.showModal()}
+function hide(){set(3);m.close()}
+m.querySelector('.xc').onclick=hide;m.addEventListener('cancel',function(){set(3)});
+m.addEventListener('click',function(e){var r=m.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide()});
+$('xf').addEventListener('submit',function(e){e.preventDefault();set(14);$('xf').innerHTML='<h3>Спасибо!</h3><p>Перезвоним в течение 15 минут.</p><button type="button" class="btn k" onclick="this.closest(\'dialog\').close()">Закрыть</button>'});
+document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)show()});
+var ly=scrollY,lt=Date.now(),touch=matchMedia('(hover:none)').matches;
+addEventListener('scroll',function(){var y=scrollY,n=Date.now();if(touch&&ly>600&&(ly-y)/Math.max(n-lt,1)>1.6)show();ly=y;lt=n},{passive:true});
+})();
