@@ -8,7 +8,7 @@ var P=[
 {t:'B · Автомат',c:CAR,i:0,box:'Автомат',v:[['1 занятие',19500,1,'1 000 ₽'],['10 занятий',33000,10,'900 ₽'],['15 занятий',40500,15,'900 ₽'],['20 занятий',48000,20,'900 ₽'],['36 — полный курс',72000,36]]},
 {t:'A · A1',c:MOTO,i:7,box:'',v:[['1 занятие',1000,1,'700 ₽'],['10 занятий',28000,10],['18 занятий',36000,18]]},
 {t:'C · D и комбо',c:TH,i:3,box:'',v:[['C (теория)',18000,0],['D (теория)',18000,0],['A + B',26000,0],['B + C',26000,0],['A + C',26000,0],['C + D',26000,0]]}];
-var tp=window.TP||0,vp=1,imgs=['assets/b9983a7bb9.webp','assets/4b76d85b55.webp','assets/67169e08cf.webp','assets/69685a20df.webp','assets/f6fd26b8c5.webp','assets/d45e26fd28.webp','assets/8ad7d57847.webp'];
+var tp=0,vp=1,imgs=['assets/b9983a7bb9.webp','assets/4b76d85b55.webp','assets/67169e08cf.webp','assets/69685a20df.webp','assets/f6fd26b8c5.webp','assets/d45e26fd28.webp','assets/8ad7d57847.webp'];
 function draw(){var g=P[tp],v=g.v[vp],n=v[2];
 $('tabs').innerHTML=P.map(function(x,i){return '<button class="tab'+(i==tp?' on':'')+'" data-t="'+i+'">'+x.t+'</button>'}).join('');
 $('pills').innerHTML=g.v.map(function(x,i){return '<button class="tab'+(i==vp?' on':'')+'" data-v="'+i+'">'+x[0]+'</button>'}).join('');
@@ -16,7 +16,7 @@ var th=g.c.slice(0,4).map(function(x){return '<div class="it">'+x+'</div>'}).joi
 $('left').innerHTML='<div class="box"><h3>Теория</h3><div class="g2">'+th+'</div></div>'+(n?'<div class="box"><h3>Практика</h3><div class="g2"><div>'+['Занятия на автодроме с инструктором','Индивидуальный график вождения','Выбор удобного времени','Практика — в пакете, без скрытых доплат'].map(function(x){return '<div class="it" style="margin-bottom:10px">'+x+'</div>'}).join('')+'</div><div class="big"><div><b>'+n+' '+(n==1?'занятие':n<5?'занятия':'занятий')+'</b><br>практического вождения'+(v[3]?'<br><small>'+v[3]+' за занятие</small>':'')+'</div><img src="'+imgs[g.i==5?3:g.i==0?0:g.i==7?6:2]+'" alt=""></div></div></div>':'<div class="box"><h3>Практика</h3><div class="it">Вождение оплачивается отдельным пакетом — от 1 занятия</div></div>');
 $('cond').innerHTML='<ul>'+g.c.map(function(x){return '<li>'+x+'</li>'}).join('')+(n?'<li>'+n+' уроков вождения на автодроме</li>':'')+'</ul>';
 $('price').innerHTML=R(v[1]);$('kpp').parentNode.style.display='';if(g.box)$('kpp').value=g.box;else $('kpp').selectedIndex=0}
-document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.t!=null){location.href=PM[+b.dataset.t]+'.html';return}if(b.dataset.v!=null){vp=+b.dataset.v;draw()}});
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.t!=null){tp=+b.dataset.t;vp=Math.min(1,P[tp].v.length-1);draw();history.replaceState(null,'','#'+PM[tp]);crumbs()}if(b.dataset.v!=null){vp=+b.dataset.v;draw()}});
 $('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target),g=P[tp],v=g.v[vp];
 /* TODO: отправить на свой сервер/CRM; пока — открываем диалог ВК и показываем подтверждение */
 $('ok').style.display='block';e.target.reset()});
@@ -31,7 +31,7 @@ $('vp').innerHTML='<div class="in">'+VG.map(function(g){return '<div class="vg">
 try{localStorage.setItem('vi',JSON.stringify(st))}catch(e){}}
 $('vp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.g)st[b.dataset.g]=+b.dataset.i;else if(b.dataset.x=='reset')st={on:1,fs:0,lh:0,ls:0,ff:0,cs:0};else st.on=0;vapply()});
 $('lv').onclick=function(){st.on=st.on?0:1;vapply()};vapply();
-var PM=["programs-b-mt", "programs-b-at", "programs-a", "programs-cd"];function crumbs(){}
+var PM=["programs-b-mt", "programs-b-at", "programs-a", "programs-cd"];function crumbs(){if($('tabs')!==DM){document.title='Обучение: '+P[tp].t+' — автошкола Маневр Плюс';route()}}
 function rep(id,n,h){$(id).innerHTML=new Array(n+1).join(h)}
 rep('tm',8,'<div class="card"><div class="pi">Фото</div><b class="ph">[ФИО инструктора]</b><br>[Автомобиль, коробка]<br>Стаж: [ ] лет</div>');
 rep('bl',3,'<div class="card"><div class="pi">Обложка</div><b>[Заголовок статьи]</b><p>[Короткое описание]</p></div>');
@@ -39,24 +39,30 @@ document.querySelectorAll('.call').forEach(function(b){b.onclick=function(){$('d
 $('df').onsubmit=function(e){e.preventDefault();$('df').innerHTML='<h3>Спасибо!</h3><p>Перезвоним в течение 15 минут.</p><button type="button" class="btn k" onclick="this.closest(\'dialog\').close()">Закрыть</button>'};
 document.querySelectorAll('.dd').forEach(function(d){d.addEventListener('click',function(){d.classList.add('shut');if(document.activeElement)document.activeElement.blur()});d.addEventListener('mouseleave',function(){d.classList.remove('shut')})});
 $('bg').onclick=function(){$('mn').classList.toggle('open')};
-function route(){var p=location.pathname.split('/').pop()||'index.html';$('mn').classList.remove('open');document.querySelectorAll('.mn a,#svnav a').forEach(function(a){if(a.getAttribute('href')==p)a.classList.add('on')})}
+function route(e){var h=location.hash.slice(1),i=PM.indexOf(h),p=location.pathname.split('/').pop()||'index.html',sb=$('svbody'),id=h;
+if($('tabs')!==DM&&i>=0&&i!=tp){tp=i;vp=Math.min(1,P[tp].v.length-1);draw()}
+if(sb!==DM){if(id.indexOf('sveden-')!=0||$(id)===DM)id='sveden-common';sb.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id==id)});var al=document.querySelector('#svnav a[href$="#'+id+'"]');if(al)document.title=al.textContent+' — сведения об образовательной организации, Маневр Плюс'}
+$('mn').classList.remove('open');
+document.querySelectorAll('.mn a,#svnav a').forEach(function(a){var f=a.getAttribute('href').split('#')[0],ha=a.hash.slice(1);a.classList.toggle('on',f==p&&(!ha||ha==(sb!==DM?id:h)))});
+if(e&&e.type=='hashchange'&&(i>=0||sb!==DM)){var t=$(i>=0?'programs':'sveden');if(t!==DM)t.scrollIntoView()}}
 var QZ={r:{'b-mt':['Категория B · Механика','от 19 200 ₽','programs-b-mt'],'b-at':['Категория B · Автомат','от 19 500 ₽','programs-b-at'],a:['Категории A / A1 · мотоцикл','от 28 000 ₽','programs-a'],cd:['Категории C, D и комбо','от 18 000 ₽','programs-cd']}};
 function qr(s){var h='';
 if(!s)h='<h3>1 из 2 · Какая категория вас интересует?</h3><div class="qb"><button data-q="b">B — легковой автомобиль</button><button data-q="a">A — мотоцикл</button><button data-q="cd">C / D — грузовой, автобус</button></div>';
 else if(s=='b')h='<h3>2 из 2 · Какая коробка передач?</h3><div class="qb"><button data-q="b-mt">Механика</button><button data-q="b-at">Автомат</button></div>';
-else{var r=QZ.r[s];h='<h3>Вам подойдёт</h3><p class="qres"><b>'+r[0]+'</b> — '+r[1]+'</p><div class="qb"><a class="btn" href="'+r[2]+'.html">Смотреть программу</a><button data-q="">Пройти заново</button></div>'}
+else{var r=QZ.r[s];h='<h3>Вам подойдёт</h3><p class="qres"><b>'+r[0]+'</b> — '+r[1]+'</p><div class="qb"><a class="btn" href="programs.html#'+r[2]+'">Смотреть программу</a><button data-q="">Пройти заново</button></div>'}
 $('qz').innerHTML=h}
 $('qz').addEventListener('click',function(e){var b=e.target.closest('button');if(b)qr(b.dataset.q)});qr('');
 $('gl').innerHTML=imgs.slice(0,6).map(function(s){return '<img src="'+s+'" alt="Фото автошколы «Маневр Плюс»" loading="lazy">'}).join('');
 rep('tm2',4,'<div class="card"><div class="pi">Фото</div><b class="ph">[ФИО инструктора]</b><br>[Автомобиль, стаж]</div>');
 rep('rv2l',3,'<div class="card">★★★★★<p>[Текст отзыва выпускника]</p><b>Имя Ф.</b></div>');
 $('f2').onsubmit=function(e){e.preventDefault();$('f2').innerHTML='<h3 style="font-size:22px">Спасибо!</h3><p>Перезвоним в течение 15 минут.</p>'};
-draw();route();
+window.addEventListener('hashchange',route);draw();route();
 
 /* ===== v2: анимации ===== */
 (function(){var d=document,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,nb=d.querySelector('.nb'),pr=$('prog');
 function sc(){var y=scrollY,h=d.documentElement.scrollHeight-innerHeight;if(nb)nb.classList.toggle('sc',y>10);if(pr&&pr!==DM)pr.style.width=(h>0?y/h*100:0)+'%'}
 addEventListener('scroll',sc,{passive:true});sc();
+function hd(){var h=d.querySelector('header'),n=d.querySelector('.nb');if(h&&n)d.documentElement.style.setProperty('--hdr',(h.offsetHeight+n.offsetHeight)+'px')}hd();addEventListener('resize',hd);addEventListener('load',hd);
 if(rm)return;
 d.querySelectorAll('.band .w').forEach(function(w){w.innerHTML+=w.innerHTML});
 d.querySelectorAll('.stat b').forEach(function(b){var t=b.textContent.trim();if(!/^\d+$/.test(t))return;var n=+t,e=b.querySelector('em')||b,done=0;e.textContent='0';

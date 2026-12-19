@@ -2,10 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://manevrplus.ru/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
 <url><loc>https://manevrplus.ru/programs.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/programs-b-mt.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/programs-b-at.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/programs-a.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/programs-cd.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 <url><loc>https://manevrplus.ru/about.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 <url><loc>https://manevrplus.ru/team.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 <url><loc>https://manevrplus.ru/reviews.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
@@ -13,15 +9,4 @@
 <url><loc>https://manevrplus.ru/contacts.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 <url><loc>https://manevrplus.ru/blog.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 <url><loc>https://manevrplus.ru/sveden.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-struct.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-document.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-education.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-standards.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-employees.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-objects.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-paid.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-budget.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-vacant.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-ovz.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden-inter.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 </urlset>
