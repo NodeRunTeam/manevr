@@ -185,16 +185,16 @@ main>.sec{background-image:radial-gradient(circle at 100% 0,#ffd21f2e,transparen
 @media(max-width:900px){.h2{min-height:calc(100svh - var(--hdr))}.hh{min-height:0;display:flex;flex-direction:column;justify-content:space-between}.ht{transform:none}}
 
 /* ===== v3 ===== */
-.ib.ph i svg{width:17px;height:17px}.ib b a{text-decoration:none;transition:color .35s ease .05s}.ib b a:hover{color:#b08900;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:2px}
+.ib.ibt i svg{width:17px;height:17px}.ib b a{text-decoration:none;transition:color .35s ease .05s}.ib b a:hover{color:#b08900;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:2px}
 /* шапка: фиксированная, сворачивается при прокрутке */
 header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:var(--bg);transition:box-shadow .4s ease,background-color .4s ease}
 body{padding-top:var(--hdr,150px)}html{scroll-padding-top:90px}.nb{position:static}
 .top{max-height:160px;overflow:hidden;transition:max-height .5s ease,padding .5s ease,opacity .35s ease}
 header.hc{background:var(--card);box-shadow:0 8px 24px #0003}header.hc .top{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
 .mn>.mlg,.mn>.mcall{display:flex;align-items:center;gap:8px;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;padding:0!important;margin:0;transition:max-width .5s ease,opacity .35s ease .1s,margin .5s ease}
-.mlg img{height:34px;width:auto}.mlg b{font:800 16px var(--hd);text-transform:uppercase}.mn>.mlg:hover{background:none}
+.mlg img{height:34px;width:auto}.mn>.mlg:hover{background:none}
 .mn>.mcall{background:var(--y);color:#111;font:800 14px var(--hd);border-radius:10px}.mn>.mcall:hover{background:#111;color:var(--y)}
-header.hc .mn>.mlg{max-width:230px;opacity:1;margin-right:14px}header.hc .mn>.mcall{max-width:140px;opacity:1;padding:9px 14px!important;margin-left:10px}
+header.hc .mn>.mlg{max-width:60px;opacity:1;margin-right:14px}header.hc .mn>.mcall{max-width:140px;opacity:1;padding:9px 14px!important;margin-left:10px}
 header.hc .soc{font-size:0;gap:0;padding:6px}
 /* меню «О нас» из двух пунктов + плавное появление выпадающих списков */
 .dd>div{display:block;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .4s}
@@ -218,3 +218,12 @@ details p{margin:12px 0 0}details[open] p{animation:fd .5s ease}@keyframes fd{fr
 @keyframes drive{from{opacity:0;transform:translate(300px,var(--cy)) scaleX(-1)}to{opacity:1;transform:translate(0,var(--cy)) scaleX(-1)}}
 @keyframes bob{0%,100%{transform:translate(0,var(--cy)) scaleX(-1) rotate(0)}50%{transform:translate(0,calc(var(--cy) - 10px)) scaleX(-1) rotate(.5deg)}}
 @media(prefers-reduced-motion:reduce){.js .band .w,.pill,.call,.orb,.h2 .road,#steps:after{animation:none!important}.car{animation:drive 1.6s ease-out!important}.js .rv{opacity:1;transform:none;transition:none}}
+
+/* ===== v4 ===== */
+.top{max-width:none;margin:0;padding-left:max(20px,calc((100% - 1180px)/2 + 20px));padding-right:20px}
+@media(max-width:1260px){.top{flex-wrap:wrap}}
+.o2{top:auto;left:auto;right:6%;bottom:11%}
+.car{animation:drive .6s cubic-bezier(.2,.8,.2,1),bob 4.5s ease-in-out .6s infinite}
+@keyframes drive{from{opacity:0;transform:translate(110px,var(--cy)) scaleX(-1)}to{opacity:1;transform:translate(0,var(--cy)) scaleX(-1)}}
+@keyframes bob{0%,100%{transform:translate(0,var(--cy)) scaleX(-1) rotate(0)}50%{transform:translate(0,calc(var(--cy) - 6px)) scaleX(-1) rotate(.3deg)}}
+@media(prefers-reduced-motion:reduce){.car{animation:drive .6s ease-out!important}}
