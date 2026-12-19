@@ -43,7 +43,7 @@ function route(e){var h=location.hash.slice(1),i=PM.indexOf(h),p=location.pathna
 if($('tabs')!==DM&&i>=0&&i!=tp){tp=i;vp=Math.min(1,P[tp].v.length-1);draw()}
 if(sb!==DM){if(id.indexOf('sveden-')!=0||$(id)===DM)id='sveden-common';sb.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id==id)});var al=document.querySelector('#svnav a[href$="#'+id+'"]');if(al)document.title=al.textContent+' — сведения об образовательной организации, Маневр Плюс'}
 $('mn').classList.remove('open');
-document.querySelectorAll('.mn a,#svnav a').forEach(function(a){var f=a.getAttribute('href').split('#')[0],ha=a.hash.slice(1);a.classList.toggle('on',f==p&&(!ha||ha==(sb!==DM?id:h)))});
+document.querySelectorAll('.mn a:not(.mlg):not(.mcall),#svnav a').forEach(function(a){var f=a.getAttribute('href').split('#')[0],ha=a.hash.slice(1);a.classList.toggle('on',f==p&&(!ha||ha==(sb!==DM?id:h)))});
 if(e&&e.type=='hashchange'&&(i>=0||sb!==DM)){var t=$(i>=0?'programs':'sveden');if(t!==DM)t.scrollIntoView()}}
 var QZ={r:{'b-mt':['Категория B · Механика','от 19 200 ₽','programs-b-mt'],'b-at':['Категория B · Автомат','от 19 500 ₽','programs-b-at'],a:['Категории A / A1 · мотоцикл','от 28 000 ₽','programs-a'],cd:['Категории C, D и комбо','от 18 000 ₽','programs-cd']}};
 function qr(s){var h='';
@@ -59,10 +59,18 @@ $('f2').onsubmit=function(e){e.preventDefault();$('f2').innerHTML='<h3 style="fo
 window.addEventListener('hashchange',route);draw();route();
 
 /* ===== v2: анимации ===== */
-(function(){var d=document,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,nb=d.querySelector('.nb'),pr=$('prog');
-function sc(){var y=scrollY,h=d.documentElement.scrollHeight-innerHeight;if(nb)nb.classList.toggle('sc',y>10);if(pr&&pr!==DM)pr.style.width=(h>0?y/h*100:0)+'%'}
-addEventListener('scroll',sc,{passive:true});sc();
-function hd(){var h=d.querySelector('header'),n=d.querySelector('.nb');if(h&&n)d.documentElement.style.setProperty('--hdr',(h.offsetHeight+n.offsetHeight)+'px')}hd();addEventListener('resize',hd);addEventListener('load',hd);
+(function(){var d=document,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,hdr=d.querySelector('header'),pr=$('prog'),car=d.querySelector('.car');
+function hd(){if(hdr&&!hdr.classList.contains('hc'))d.documentElement.style.setProperty('--hdr',hdr.offsetHeight+'px')}
+function sc(){var y=scrollY,h=d.documentElement.scrollHeight-innerHeight;
+if(hdr){var was=hdr.classList.contains('hc'),c=y>60;hdr.classList.toggle('hc',c);if(was&&!c)setTimeout(hd,560)}
+if(pr!==DM)pr.style.width=(h>0?y/h*100:0)+'%';
+if(car&&!rm)car.style.setProperty('--sy',Math.min(y,700))}
+hd();sc();addEventListener('scroll',sc,{passive:true});addEventListener('resize',hd);addEventListener('load',hd);
+d.querySelectorAll('details').forEach(function(el){var s=el.querySelector('summary'),an;
+s.addEventListener('click',function(e){e.preventDefault();if(an)an.cancel();el.style.overflow='hidden';var a=el.offsetHeight,op=el.open,b;
+if(op){el.open=false;b=el.offsetHeight;el.open=true}else{el.open=true;b=el.offsetHeight}
+an=el.animate({height:[a+'px',b+'px']},{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
+an.onfinish=an.oncancel=function(){an=null;el.style.overflow='';el.open=!op}})});
 if(rm)return;
 d.querySelectorAll('.band .w').forEach(function(w){w.innerHTML+=w.innerHTML});
 d.querySelectorAll('.stat b').forEach(function(b){var t=b.textContent.trim();if(!/^\d+$/.test(t))return;var n=+t,e=b.querySelector('em')||b,done=0;e.textContent='0';

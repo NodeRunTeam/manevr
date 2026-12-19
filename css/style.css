@@ -170,7 +170,6 @@ main>.sec{background-image:radial-gradient(circle at 100% 0,#ffd21f2e,transparen
 .cars img,.gl img{transition:transform .5s}.cars .card:hover img{transform:scale(1.06)}
 #prog{position:fixed;left:0;top:0;height:4px;width:0;background:var(--y);z-index:60;box-shadow:0 0 8px var(--y)}.nb.sc{box-shadow:0 8px 24px #0002}
 .mn a.on,#svnav a.on{background:var(--y);color:#111;font-weight:800}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 /* адаптив: планшет и телефон */
 .sv table{display:block;overflow-x:auto}.cr{overflow-wrap:anywhere}
 @media(max-width:1100px){.fg{grid-template-columns:1fr 1fr 1fr}.ins{grid-template-columns:1fr 1fr}.pp,.tm,.steps{grid-template-columns:1fr 1fr}.top{flex-wrap:wrap}}
@@ -184,3 +183,38 @@ main>.sec{background-image:radial-gradient(circle at 100% 0,#ffd21f2e,transparen
 /* первый экран = высота окна */
 :root{--hdr:150px}.h2,.hh{min-height:max(520px,calc(100svh - var(--hdr)))}.ht{top:50%;transform:translateY(-50%)}
 @media(max-width:900px){.h2{min-height:calc(100svh - var(--hdr))}.hh{min-height:0;display:flex;flex-direction:column;justify-content:space-between}.ht{transform:none}}
+
+/* ===== v3 ===== */
+.ib.ph i svg{width:17px;height:17px}.ib b a{text-decoration:none;transition:color .35s ease .05s}.ib b a:hover{color:#b08900;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:2px}
+/* шапка: фиксированная, сворачивается при прокрутке */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:var(--bg);transition:box-shadow .4s ease,background-color .4s ease}
+body{padding-top:var(--hdr,150px)}html{scroll-padding-top:90px}.nb{position:static}
+.top{max-height:160px;overflow:hidden;transition:max-height .5s ease,padding .5s ease,opacity .35s ease}
+header.hc{background:var(--card);box-shadow:0 8px 24px #0003}header.hc .top{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
+.mn>.mlg,.mn>.mcall{display:flex;align-items:center;gap:8px;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;padding:0!important;margin:0;transition:max-width .5s ease,opacity .35s ease .1s,margin .5s ease}
+.mlg img{height:34px;width:auto}.mlg b{font:800 16px var(--hd);text-transform:uppercase}.mn>.mlg:hover{background:none}
+.mn>.mcall{background:var(--y);color:#111;font:800 14px var(--hd);border-radius:10px}.mn>.mcall:hover{background:#111;color:var(--y)}
+header.hc .mn>.mlg{max-width:230px;opacity:1;margin-right:14px}header.hc .mn>.mcall{max-width:140px;opacity:1;padding:9px 14px!important;margin-left:10px}
+header.hc .soc{font-size:0;gap:0;padding:6px}
+/* меню «О нас» из двух пунктов + плавное появление выпадающих списков */
+.dd>div{display:block;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .4s}
+.dd:hover>div,.dd:focus-within>div{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease .12s,transform .3s ease .12s,visibility 0s}
+@media(max-width:1000px){.dd>div{opacity:1;visibility:visible;transform:none;transition:none}.nb{max-height:calc(100svh - 76px);overflow-y:auto}}
+/* ховеры: плавность и небольшая задержка */
+html :is(a,button,summary,.btn,.pill,.call,.eye,.tab,.card,.it,.lg,.ib,.soc a,.fs2 a,.fg a,.qb button,.lst a,.mn>a,.dd>a,.dd>div a){transition-duration:.4s;transition-timing-function:ease}
+html :is(.btn,.pill,.call,.eye,.tab,.lg,.mn>a,.dd>a,.dd>div a,.soc a,.fs2 a,.fg a,.qb button,.lst a){transition-delay:.07s}
+.lg,.mlg{transition-property:opacity}.lg:hover,.mlg:hover{opacity:.6}
+.js .rv{transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),box-shadow .4s ease .07s,border-color .4s ease .07s}
+/* FAQ */
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 28px/1 var(--hd);transition:transform .4s ease;flex:none}details[open] summary:after{transform:rotate(45deg)}
+details p{margin:12px 0 0}details[open] p{animation:fd .5s ease}@keyframes fd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* знак не налезает на контент */
+.sg{width:clamp(52px,6.5vw,76px)}*:has(>.sg)>h1,*:has(>.sg)>h2{min-height:clamp(52px,6.5vw,76px);display:flex;align-items:center}
+/* машина: по центру, заезжает и покачивается, едет при прокрутке */
+:root{--cy:0px}
+@media(min-width:901px){:root{--cy:-50%}.car{top:50%;bottom:auto;right:3%;width:min(58%,720px)}}
+.car{transform:translateY(var(--cy)) scaleX(-1);translate:calc(var(--sy,0)*-.22px) 0;animation:drive 1.6s cubic-bezier(.15,.7,.2,1),bob 4.5s ease-in-out 1.6s infinite}
+@keyframes drive{from{opacity:0;transform:translate(300px,var(--cy)) scaleX(-1)}to{opacity:1;transform:translate(0,var(--cy)) scaleX(-1)}}
+@keyframes bob{0%,100%{transform:translate(0,var(--cy)) scaleX(-1) rotate(0)}50%{transform:translate(0,calc(var(--cy) - 10px)) scaleX(-1) rotate(.5deg)}}
+@media(prefers-reduced-motion:reduce){.js .band .w,.pill,.call,.orb,.h2 .road,#steps:after{animation:none!important}.car{animation:drive 1.6s ease-out!important}.js .rv{opacity:1;transform:none;transition:none}}
