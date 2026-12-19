@@ -271,3 +271,16 @@ details p{margin:12px 0 0}details[open] p{animation:fd .5s ease}@keyframes fd{fr
 .dd>div a{padding-left:28px;font-size:14px}
 .eye-m{display:flex;margin:12px 0 0 4px;align-self:flex-start;font-size:22px;line-height:1;padding:8px 12px}
 }
+
+/* ===== v7 ===== */
+.w.sec{padding-left:20px;padding-right:20px}
+#steps:after{background-size:80px 6px;background-repeat:repeat-x;animation:road80 1s linear infinite}
+@keyframes road80{to{background-position:-80px 0}}
+@keyframes mq2{to{transform:translateX(calc(var(--mw) * -1))}}
+/* витрина транспорта в тесте */
+.qv{position:relative;flex:1;min-height:210px;margin-top:16px;border-radius:16px;background:linear-gradient(#f7f7f3,#ebeae2);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.qv:after{content:"";position:absolute;left:0;right:0;bottom:12px;height:4px;background:repeating-linear-gradient(90deg,#d6d5cb 0 30px,transparent 30px 60px)}
+.qv img{height:185px;width:auto;max-width:92%;object-fit:contain;margin-bottom:22px;position:relative;z-index:1;animation:vin .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 14px 10px #0003)}
+.qv img.p{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;filter:none}
+.qv span{position:absolute;left:12px;top:12px;z-index:2;background:#111;color:var(--y);font:800 12px var(--hd);padding:6px 10px;border-radius:99px}
+@keyframes vin{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}

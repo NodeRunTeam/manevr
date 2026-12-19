@@ -45,7 +45,11 @@ if(sb!==DM){if(id.indexOf('sveden-')!=0||$(id)===DM)id='sveden-common';sb.queryS
 $('mn').classList.remove('open');
 document.querySelectorAll('.mn a:not(.mlg):not(.mcall),#svnav a').forEach(function(a){var f=a.getAttribute('href').split('#')[0],ha=a.hash.slice(1);a.classList.toggle('on',f==p&&(!ha||ha==(sb!==DM?id:h)))});
 if(e&&e.type=='hashchange'&&(i>=0||sb!==DM)){var t=$(i>=0?'programs':'sveden');if(t!==DM)t.scrollIntoView()}}
-var q={};
+var q={},qt=0;
+var VEH={gm:['golf-mt','Volkswagen Golf · механика'],sa:['skoda-at','Škoda · автомат'],mo:['moto','Мотоцикл · категория A'],kz:['kamaz','КАМАЗ · категория C','p']},HK={'c:b':'gm','c:a':'mo','c:cd':'kz','x:0':'gm','x:1':'sa'};
+function qv(k){var e=$('qv');if(e===DM||e.dataset.k==k)return;e.dataset.k=k;var v=VEH[k];e.innerHTML='<img class="'+(v[2]||'')+'" src="assets/v/'+v[0]+'.webp" alt="'+v[1]+'"><span>'+v[1]+'</span>'}
+function sk(){return q.c=='b'?(q.x=='1'?'sa':'gm'):q.c=='a'?'mo':q.c=='cd'?'kz':''}
+function qc(){clearInterval(qt);if(q.c){qv(sk());return}var o=['gm','mo','kz','sa'],i=0;qv(o[0]);qt=setInterval(function(){i=(i+1)%o.length;qv(o[i])},2600)}
 function qs(n,t){return '<div class="qp"><i class="on"></i><i class="'+(n>1?'on':'')+'"></i><i class="'+(n>2?'on':'')+'"></i></div><small class="qs">Шаг '+n+' из 3</small><h3>'+t+'</h3>'}
 function qb(a){return '<div class="qb v">'+a.map(function(x){return '<button type="button" data-q="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
 var QI='<ul class="qi"><li>Сопровождение на экзаменах</li><li>Рассрочка на 3, 6 или 12 месяцев</li><li>Вечерние группы</li><li>Поддержка 24/7</li></ul>',QB='<div class="qk"><button type="button" data-q="back">← Назад</button></div>';
@@ -63,8 +67,12 @@ if(q.c=='cd')h=qs(3,'Когда планируете начать?')+qb([['n:0',
 else h=qs(3,'Сколько занятий вождения вам нужно?')+'<div class="qb v">'+P[g].v.map(function(v,k){var rec=q.c=='a'&&((q.x=='new'&&v[2]==18)||(q.x=='exp'&&v[2]==10));return '<button type="button" class="pk" data-q="n:'+k+'"><b>'+v[0]+'</b><span>'+R(v[1])+(v[3]?'<small>'+v[3]+' за занятие</small>':'')+'</span>'+(rec?'<em>рекомендуем</em>':'')+'</button>'}).join('')+'</div>'+QB}
 else{var v=P[g].v[q.c=='cd'?+q.x:+q.n];
 h='<div class="qp"><i class="on"></i><i class="on"></i><i class="on"></i></div><small class="qs">Готово</small><h3>Вам подойдёт</h3><p class="qres"><b>'+P[g].t+' · '+v[0]+'</b><br><span class="qpr">'+R(v[1])+'</span>'+(v[3]?' <small>('+v[3]+' за занятие)</small>':'')+'</p><div class="qb"><a class="btn" href="programs.html#'+PM[g]+'">Смотреть программу</a><button type="button" data-q="">Пройти заново</button></div>'}
-$('qz').innerHTML=h+QI}
-$('qz').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.q!=null)qr(b.dataset.q)});qr('');
+if($('qq')===DM)$('qz').innerHTML='<div id="qq"></div><div class="qv" id="qv"></div>'+QI;
+$('qq').innerHTML=h;qc()}
+$('qz').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.q!=null)qr(b.dataset.q)});
+$('qz').addEventListener('mouseover',function(e){var b=e.target.closest('button'),d=b&&b.dataset.q,k=d&&HK[d];if(k&&(d[0]=='c'||q.c=='b')){clearInterval(qt);qv(k)}});
+$('qz').addEventListener('mouseout',function(e){if(e.target.closest('button'))qc()});
+qr('');
 
 $('gl').innerHTML=imgs.slice(0,6).map(function(s){return '<img src="'+s+'" alt="Фото автошколы «Маневр Плюс»" loading="lazy">'}).join('');
 rep('tm2',4,'<div class="card"><div class="pi">Фото</div><b class="ph">[ФИО инструктора]</b><br>[Автомобиль, стаж]</div>');
@@ -85,7 +93,8 @@ if(op){el.open=false;b=el.offsetHeight;el.open=true}else{el.open=true;b=el.offse
 an=el.animate({height:[a+'px',b+'px']},{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
 an.onfinish=an.oncancel=function(){an=null;el.style.overflow='';el.open=!op}})});
 
-d.querySelectorAll('.band .w').forEach(function(w){w.innerHTML+=w.innerHTML});
+var lw=0;function mq(f){if(!f&&lw==innerWidth)return;lw=innerWidth;d.querySelectorAll('.band .w').forEach(function(w){if(!w._s)w._s=w.innerHTML;w.style.animation='none';w.innerHTML=w._s;var k=w.children.length,sw=Math.max(w.scrollWidth-40,1),n=Math.ceil(innerWidth/sw)+1;w.innerHTML=new Array(n+1).join(w._s);var dist=w.children[k].offsetLeft-w.children[0].offsetLeft;w.style.setProperty('--mw',dist+'px');w.style.animation='mq2 '+(dist/55)+'s linear infinite'})}
+mq(1);addEventListener('resize',function(){mq()});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){mq(1)});
 d.querySelectorAll('.stat b').forEach(function(b){var t=b.textContent.trim();if(!/^\d+$/.test(t))return;var n=+t,e=b.querySelector('em')||b,done=0;e.textContent='0';
 new IntersectionObserver(function(es,o){if(!es[0].isIntersecting||done)return;done=1;o.disconnect();var s=performance.now();(function f(x){var k=Math.min((x-s)/1200,1);e.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})(s)}).observe(b)});
 if(!('IntersectionObserver' in window))return;
