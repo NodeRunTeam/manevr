@@ -45,13 +45,27 @@ if(sb!==DM){if(id.indexOf('sveden-')!=0||$(id)===DM)id='sveden-common';sb.queryS
 $('mn').classList.remove('open');
 document.querySelectorAll('.mn a:not(.mlg):not(.mcall),#svnav a').forEach(function(a){var f=a.getAttribute('href').split('#')[0],ha=a.hash.slice(1);a.classList.toggle('on',f==p&&(!ha||ha==(sb!==DM?id:h)))});
 if(e&&e.type=='hashchange'&&(i>=0||sb!==DM)){var t=$(i>=0?'programs':'sveden');if(t!==DM)t.scrollIntoView()}}
-var QZ={r:{'b-mt':['Категория B · Механика','от 19 200 ₽','programs-b-mt'],'b-at':['Категория B · Автомат','от 19 500 ₽','programs-b-at'],a:['Категории A / A1 · мотоцикл','от 28 000 ₽','programs-a'],cd:['Категории C, D и комбо','от 18 000 ₽','programs-cd']}};
-function qr(s){var h='';
-if(!s)h='<h3>1 из 2 · Какая категория вас интересует?</h3><div class="qb"><button data-q="b">B — легковой автомобиль</button><button data-q="a">A — мотоцикл</button><button data-q="cd">C / D — грузовой, автобус</button></div>';
-else if(s=='b')h='<h3>2 из 2 · Какая коробка передач?</h3><div class="qb"><button data-q="b-mt">Механика</button><button data-q="b-at">Автомат</button></div>';
-else{var r=QZ.r[s];h='<h3>Вам подойдёт</h3><p class="qres"><b>'+r[0]+'</b> — '+r[1]+'</p><div class="qb"><a class="btn" href="programs.html#'+r[2]+'">Смотреть программу</a><button data-q="">Пройти заново</button></div>'}
-$('qz').innerHTML=h}
-$('qz').addEventListener('click',function(e){var b=e.target.closest('button');if(b)qr(b.dataset.q)});qr('');
+var q={};
+function qs(n,t){return '<div class="qp"><i class="on"></i><i class="'+(n>1?'on':'')+'"></i><i class="'+(n>2?'on':'')+'"></i></div><small class="qs">Шаг '+n+' из 3</small><h3>'+t+'</h3>'}
+function qb(a){return '<div class="qb v">'+a.map(function(x){return '<button type="button" data-q="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+var QI='<ul class="qi"><li>Сопровождение на экзаменах</li><li>Рассрочка на 3, 6 или 12 месяцев</li><li>Вечерние группы</li><li>Поддержка 24/7</li></ul>',QB='<div class="qk"><button type="button" data-q="back">← Назад</button></div>';
+function qr(a){var h='',p;
+if(!a)q={};else if(a=='back'){if(q.n!=null)delete q.n;else if(q.x!=null)delete q.x;else delete q.c}
+else{p=a.split(':');if(p[0]=='c')q={};q[p[0]]=p[1]}
+var g=q.c=='b'?+q.x:q.c=='a'?2:3;
+if(!q.c)h=qs(1,'Какая категория вас интересует?')+qb([['c:b','B — легковой автомобиль'],['c:a','A — мотоцикл'],['c:cd','C / D — грузовой, автобус']]);
+else if(q.x==null){
+if(q.c=='b')h=qs(2,'Какая коробка передач?')+qb([['x:0','Механика'],['x:1','Автомат']])+QB;
+else if(q.c=='a')h=qs(2,'Есть ли у вас опыт езды на мотоцикле?')+qb([['x:new','Нет, начинаю с нуля'],['x:exp','Да, уже езжу']])+QB;
+else h=qs(2,'Какая программа вас интересует?')+qb(P[3].v.map(function(v,k){return['x:'+k,v[0]+' — '+R(v[1])]}))+QB}
+else if(q.n==null){
+if(q.c=='cd')h=qs(3,'Когда планируете начать?')+qb([['n:0','В ближайшие дни'],['n:1','В течение месяца'],['n:2','Пока выбираю']])+QB;
+else h=qs(3,'Сколько занятий вождения вам нужно?')+'<div class="qb v">'+P[g].v.map(function(v,k){var rec=q.c=='a'&&((q.x=='new'&&v[2]==18)||(q.x=='exp'&&v[2]==10));return '<button type="button" class="pk" data-q="n:'+k+'"><b>'+v[0]+'</b><span>'+R(v[1])+(v[3]?'<small>'+v[3]+' за занятие</small>':'')+'</span>'+(rec?'<em>рекомендуем</em>':'')+'</button>'}).join('')+'</div>'+QB}
+else{var v=P[g].v[q.c=='cd'?+q.x:+q.n];
+h='<div class="qp"><i class="on"></i><i class="on"></i><i class="on"></i></div><small class="qs">Готово</small><h3>Вам подойдёт</h3><p class="qres"><b>'+P[g].t+' · '+v[0]+'</b><br><span class="qpr">'+R(v[1])+'</span>'+(v[3]?' <small>('+v[3]+' за занятие)</small>':'')+'</p><div class="qb"><a class="btn" href="programs.html#'+PM[g]+'">Смотреть программу</a><button type="button" data-q="">Пройти заново</button></div>'}
+$('qz').innerHTML=h+QI}
+$('qz').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.q!=null)qr(b.dataset.q)});qr('');
+
 $('gl').innerHTML=imgs.slice(0,6).map(function(s){return '<img src="'+s+'" alt="Фото автошколы «Маневр Плюс»" loading="lazy">'}).join('');
 rep('tm2',4,'<div class="card"><div class="pi">Фото</div><b class="ph">[ФИО инструктора]</b><br>[Автомобиль, стаж]</div>');
 rep('rv2l',3,'<div class="card">★★★★★<p>[Текст отзыва выпускника]</p><b>Имя Ф.</b></div>');
@@ -63,16 +77,14 @@ window.addEventListener('hashchange',route);draw();route();
 function hd(){if(hdr&&!hdr.classList.contains('hc'))d.documentElement.style.setProperty('--hdr',hdr.offsetHeight+'px')}
 function sc(){var y=scrollY,h=d.documentElement.scrollHeight-innerHeight;
 if(hdr){var was=hdr.classList.contains('hc'),c=y>60;hdr.classList.toggle('hc',c);if(was&&!c)setTimeout(hd,560)}
-if(pr!==DM)pr.style.width=(h>0?y/h*100:0)+'%';
-if(car&&!rm)car.style.setProperty('--sy',Math.min(y,700))}
+if(pr!==DM)pr.style.width=(h>0?y/h*100:0)+'%'}
 hd();sc();addEventListener('scroll',sc,{passive:true});addEventListener('resize',hd);addEventListener('load',hd);
-if(car&&!rm&&matchMedia('(hover:hover)').matches){var mt=0;addEventListener('mousemove',function(e){if(mt)return;mt=requestAnimationFrame(function(){mt=0;car.style.setProperty('--mx',(e.clientX/innerWidth-.5)*2);car.style.setProperty('--my',(e.clientY/innerHeight-.5)*2)})},{passive:true})}
 d.querySelectorAll('details').forEach(function(el){var s=el.querySelector('summary'),an;
 s.addEventListener('click',function(e){e.preventDefault();if(an)an.cancel();el.style.overflow='hidden';var a=el.offsetHeight,op=el.open,b;
 if(op){el.open=false;b=el.offsetHeight;el.open=true}else{el.open=true;b=el.offsetHeight}
 an=el.animate({height:[a+'px',b+'px']},{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
 an.onfinish=an.oncancel=function(){an=null;el.style.overflow='';el.open=!op}})});
-if(rm)return;
+
 d.querySelectorAll('.band .w').forEach(function(w){w.innerHTML+=w.innerHTML});
 d.querySelectorAll('.stat b').forEach(function(b){var t=b.textContent.trim();if(!/^\d+$/.test(t))return;var n=+t,e=b.querySelector('em')||b,done=0;e.textContent='0';
 new IntersectionObserver(function(es,o){if(!es[0].isIntersecting||done)return;done=1;o.disconnect();var s=performance.now();(function f(x){var k=Math.min((x-s)/1200,1);e.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})(s)}).observe(b)});
@@ -94,3 +106,5 @@ document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<
 var ly=scrollY,lt=Date.now(),touch=matchMedia('(hover:none)').matches;
 addEventListener('scroll',function(){var y=scrollY,n=Date.now();if(touch&&ly>600&&(ly-y)/Math.max(n-lt,1)>1.6)show();ly=y;lt=n},{passive:true});
 })();
+
+document.querySelectorAll('.eye-m').forEach(function(b){b.onclick=function(){$('lv').click()}});
