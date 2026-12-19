@@ -1,0 +1,67 @@
+
+var DM=document.createElement('div');document.createElement('div').appendChild(DM);var $=function(i){return document.getElementById(i)||DM},R=function(n){return n.toLocaleString('ru-RU')+' ₽'};
+var CAR=['Полный теоретический курс (18:00–20:00)','Полное сопровождение на экзаменах','Удобное время (вечерние группы / выходного дня)','Поддержка администрации 24/7','Рассрочка 3, 6, 12 месяцев'],
+MOTO=['Полный теоретический курс','Мотопарк: Yamaha YBR 125, Suzuki Bandit 250','Поддержка администрации 24/7','Рассрочка 3, 6 и 12 месяцев'],
+TH=['Полный теоретический курс','Полное сопровождение на экзаменах','Поддержка администрации 24/7','Рассрочка 3, 6, 12 месяцев'];
+var P=[
+{t:'B · Механика',c:CAR,i:5,box:'Механика',v:[['1 занятие',19200,1,'900 ₽'],['10 занятий',40000,10,'800 ₽'],['15 занятий',36000,15,'800 ₽'],['20 занятий',42000,20,'800 ₽'],['38 — полный курс',61200,38]]},
+{t:'B · Автомат',c:CAR,i:0,box:'Автомат',v:[['1 занятие',19500,1,'1 000 ₽'],['10 занятий',33000,10,'900 ₽'],['15 занятий',40500,15,'900 ₽'],['20 занятий',48000,20,'900 ₽'],['36 — полный курс',72000,36]]},
+{t:'A · A1',c:MOTO,i:7,box:'',v:[['1 занятие',1000,1,'700 ₽'],['10 занятий',28000,10],['18 занятий',36000,18]]},
+{t:'C · D и комбо',c:TH,i:3,box:'',v:[['C (теория)',18000,0],['D (теория)',18000,0],['A + B',26000,0],['B + C',26000,0],['A + C',26000,0],['C + D',26000,0]]}];
+var tp=window.TP||0,vp=1,imgs=['assets/b9983a7bb9.webp','assets/4b76d85b55.webp','assets/67169e08cf.webp','assets/69685a20df.webp','assets/f6fd26b8c5.webp','assets/d45e26fd28.webp','assets/8ad7d57847.webp'];
+function draw(){var g=P[tp],v=g.v[vp],n=v[2];
+$('tabs').innerHTML=P.map(function(x,i){return '<button class="tab'+(i==tp?' on':'')+'" data-t="'+i+'">'+x.t+'</button>'}).join('');
+$('pills').innerHTML=g.v.map(function(x,i){return '<button class="tab'+(i==vp?' on':'')+'" data-v="'+i+'">'+x[0]+'</button>'}).join('');
+var th=g.c.slice(0,4).map(function(x){return '<div class="it">'+x+'</div>'}).join('');
+$('left').innerHTML='<div class="box"><h3>Теория</h3><div class="g2">'+th+'</div></div>'+(n?'<div class="box"><h3>Практика</h3><div class="g2"><div>'+['Занятия на автодроме с инструктором','Индивидуальный график вождения','Выбор удобного времени','Практика — в пакете, без скрытых доплат'].map(function(x){return '<div class="it" style="margin-bottom:10px">'+x+'</div>'}).join('')+'</div><div class="big"><div><b>'+n+' '+(n==1?'занятие':n<5?'занятия':'занятий')+'</b><br>практического вождения'+(v[3]?'<br><small>'+v[3]+' за занятие</small>':'')+'</div><img src="'+imgs[g.i==5?3:g.i==0?0:g.i==7?6:2]+'" alt=""></div></div></div>':'<div class="box"><h3>Практика</h3><div class="it">Вождение оплачивается отдельным пакетом — от 1 занятия</div></div>');
+$('cond').innerHTML='<ul>'+g.c.map(function(x){return '<li>'+x+'</li>'}).join('')+(n?'<li>'+n+' уроков вождения на автодроме</li>':'')+'</ul>';
+$('price').innerHTML=R(v[1]);$('kpp').parentNode.style.display='';if(g.box)$('kpp').value=g.box;else $('kpp').selectedIndex=0}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.t!=null){location.href=PM[+b.dataset.t]+'.html';return}if(b.dataset.v!=null){vp=+b.dataset.v;draw()}});
+$('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target),g=P[tp],v=g.v[vp];
+/* TODO: отправить на свой сервер/CRM; пока — открываем диалог ВК и показываем подтверждение */
+$('ok').style.display='block';e.target.reset()});
+var H=document.documentElement,FS=[1.15,1.3,1.5],LH=[1.5,1.8,2.2],LS=['0','.06em','.12em'],FF=['Arial,sans-serif','Verdana,sans-serif','Tahoma,sans-serif','"Times New Roman",serif','Georgia,serif'],
+CS=[['#fff','#000'],['#000','#fff'],['#9dd1ff','#063462'],['#f7f3d6','#4d4b43'],['#3b2716','#a9e44d']],
+VG=[['fs','Размер шрифта',['А','А','А']],['lh','Межстрочный интервал',['Обычный','Полуторный','Двойной']],['ls','Кернинг (расстояние между буквами)',['Обычный','Средний','Большой']],['ff','Шрифт',['Arial','Verdana','Tahoma','Times New Roman','Georgia']],['cs','Цветовая схема',['Чёрный на белом','Белый на чёрном','Синий на голубом','Коричневый на бежевом','Зелёный на коричневом']]],
+st={on:0,fs:0,lh:0,ls:0,ff:0,cs:0};
+try{var sv=JSON.parse(localStorage.getItem('vi')||'null');if(sv)st=sv}catch(e){}
+function vapply(){var r=H.style,k=['--z','--lh','--ls','--ff','--bg','--card','--ink','--mut','--line'];H.classList.toggle('vi',!!st.on);
+if(st.on){var c=CS[st.cs];r.setProperty('--z',FS[st.fs]);r.setProperty('--lh',LH[st.lh]);r.setProperty('--ls',LS[st.ls]);r.setProperty('--ff',FF[st.ff]);r.setProperty('--bg',c[0]);r.setProperty('--card',c[0]);r.setProperty('--ink',c[1]);r.setProperty('--mut',c[1]);r.setProperty('--line',c[1])}else k.forEach(function(p){r.removeProperty(p)});
+$('vp').innerHTML='<div class="in">'+VG.map(function(g){return '<div class="vg"><b>'+g[1]+':</b>'+g[2].map(function(n,i){var s=g[0]=='cs'?' style="background:'+CS[i][0]+';color:'+CS[i][1]+';border-color:'+CS[i][1]+'"':g[0]=='fs'?' style="font-size:'+(12+i*4)+'px"':'';return '<button type="button" data-g="'+g[0]+'" data-i="'+i+'" class="'+(st[g[0]]==i?'on':'')+'"'+s+' title="'+n+'" aria-pressed="'+(st[g[0]]==i)+'">'+(g[0]=='cs'?'Аа':n)+'</button>'}).join('')+'</div>'}).join('')+'<div class="vg"><button type="button" data-x="reset">Сбросить настройки</button><button type="button" data-x="off">Обычная версия сайта</button></div></div>';
+try{localStorage.setItem('vi',JSON.stringify(st))}catch(e){}}
+$('vp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.g)st[b.dataset.g]=+b.dataset.i;else if(b.dataset.x=='reset')st={on:1,fs:0,lh:0,ls:0,ff:0,cs:0};else st.on=0;vapply()});
+$('lv').onclick=function(){st.on=st.on?0:1;vapply()};vapply();
+var PM=["programs-b-mt", "programs-b-at", "programs-a", "programs-cd"];function crumbs(){}
+function rep(id,n,h){$(id).innerHTML=new Array(n+1).join(h)}
+rep('tm',8,'<div class="card"><div class="pi">Фото</div><b class="ph">[ФИО инструктора]</b><br>[Автомобиль, коробка]<br>Стаж: [ ] лет</div>');
+rep('bl',3,'<div class="card"><div class="pi">Обложка</div><b>[Заголовок статьи]</b><p>[Короткое описание]</p></div>');
+document.querySelectorAll('.call').forEach(function(b){b.onclick=function(){$('dlg').showModal()}});
+$('df').onsubmit=function(e){e.preventDefault();$('df').innerHTML='<h3>Спасибо!</h3><p>Перезвоним в течение 15 минут.</p><button type="button" class="btn k" onclick="this.closest(\'dialog\').close()">Закрыть</button>'};
+document.querySelectorAll('.dd').forEach(function(d){d.addEventListener('click',function(){d.classList.add('shut');if(document.activeElement)document.activeElement.blur()});d.addEventListener('mouseleave',function(){d.classList.remove('shut')})});
+$('bg').onclick=function(){$('mn').classList.toggle('open')};
+function route(){var p=location.pathname.split('/').pop()||'index.html';$('mn').classList.remove('open');document.querySelectorAll('.mn a,#svnav a').forEach(function(a){if(a.getAttribute('href')==p)a.classList.add('on')})}
+var QZ={r:{'b-mt':['Категория B · Механика','от 19 200 ₽','programs-b-mt'],'b-at':['Категория B · Автомат','от 19 500 ₽','programs-b-at'],a:['Категории A / A1 · мотоцикл','от 28 000 ₽','programs-a'],cd:['Категории C, D и комбо','от 18 000 ₽','programs-cd']}};
+function qr(s){var h='';
+if(!s)h='<h3>1 из 2 · Какая категория вас интересует?</h3><div class="qb"><button data-q="b">B — легковой автомобиль</button><button data-q="a">A — мотоцикл</button><button data-q="cd">C / D — грузовой, автобус</button></div>';
+else if(s=='b')h='<h3>2 из 2 · Какая коробка передач?</h3><div class="qb"><button data-q="b-mt">Механика</button><button data-q="b-at">Автомат</button></div>';
+else{var r=QZ.r[s];h='<h3>Вам подойдёт</h3><p class="qres"><b>'+r[0]+'</b> — '+r[1]+'</p><div class="qb"><a class="btn" href="'+r[2]+'.html">Смотреть программу</a><button data-q="">Пройти заново</button></div>'}
+$('qz').innerHTML=h}
+$('qz').addEventListener('click',function(e){var b=e.target.closest('button');if(b)qr(b.dataset.q)});qr('');
+$('gl').innerHTML=imgs.slice(0,6).map(function(s){return '<img src="'+s+'" alt="Фото автошколы «Маневр Плюс»" loading="lazy">'}).join('');
+rep('tm2',4,'<div class="card"><div class="pi">Фото</div><b class="ph">[ФИО инструктора]</b><br>[Автомобиль, стаж]</div>');
+rep('rv2l',3,'<div class="card">★★★★★<p>[Текст отзыва выпускника]</p><b>Имя Ф.</b></div>');
+$('f2').onsubmit=function(e){e.preventDefault();$('f2').innerHTML='<h3 style="font-size:22px">Спасибо!</h3><p>Перезвоним в течение 15 минут.</p>'};
+draw();route();
+
+/* ===== v2: анимации ===== */
+(function(){var d=document,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,nb=d.querySelector('.nb'),pr=$('prog');
+function sc(){var y=scrollY,h=d.documentElement.scrollHeight-innerHeight;if(nb)nb.classList.toggle('sc',y>10);if(pr&&pr!==DM)pr.style.width=(h>0?y/h*100:0)+'%'}
+addEventListener('scroll',sc,{passive:true});sc();
+if(rm)return;
+d.querySelectorAll('.band .w').forEach(function(w){w.innerHTML+=w.innerHTML});
+d.querySelectorAll('.stat b').forEach(function(b){var t=b.textContent.trim();if(!/^\d+$/.test(t))return;var n=+t,e=b.querySelector('em')||b,done=0;e.textContent='0';
+new IntersectionObserver(function(es,o){if(!es[0].isIntersecting||done)return;done=1;o.disconnect();var s=performance.now();(function f(x){var k=Math.min((x-s)/1200,1);e.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})(s)}).observe(b)});
+if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+d.querySelectorAll('main h1,main h2,.card,.box,.it,.big,.ins,.ask,details,.gl img,.pp .card').forEach(function(e){
+if(e.closest('.h2,.panel,#left,#qz,dialog,#vp'))return;e.classList.add('rv');e.style.setProperty('--d',([].indexOf.call(e.parentNode.children,e)%5*.09)+'s');io.observe(e)})})();
