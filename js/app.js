@@ -137,3 +137,11 @@ function bind(el){el.onclick=function(e){var b=e.target.closest('.rvm');if(!b)re
 if(a!==DM){a.innerHTML=sum+'<div class="rvg">'+d.reviews.map(card).join('')+'</div><p class="rvsrc">Отзывы опубликованы на Яндекс Картах, показаны с указанием источника.</p>';bind(a)}
 if(h!==DM){h.innerHTML=sum+'<div class="rvg">'+d.reviews.slice(0,3).map(card).join('')+'</div><p><a class="btn" href="reviews.html">Все отзывы</a></p>';bind(h)}
 }).catch(function(){})})();
+/* сведения: раскрывающийся список разделов на телефоне */
+(function(){var t=$('svt'),n=$('svnav');if(t===DM||n===DM)return;
+function lab(){var a=n.querySelector('a.on'),b=t.querySelector('b');if(b)b.textContent=a?a.textContent:'Основные сведения'}
+function shut(){n.classList.remove('open');t.setAttribute('aria-expanded','false')}
+t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
+n.addEventListener('click',function(e){if(e.target.closest('a')){shut();setTimeout(lab,0)}});
+window.addEventListener('hashchange',function(){setTimeout(lab,0)});lab()})();
+

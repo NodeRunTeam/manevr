@@ -128,7 +128,7 @@ html.vi footer .fc :not(.btn){color:#111}
 .tg{position:absolute;left:41%;top:64px;background:#fff;border-left:5px solid var(--y);border-radius:12px;padding:10px 16px;z-index:3;box-shadow:0 10px 30px #0004}.tg small{display:block;font-weight:700;letter-spacing:2px;font-size:11px;text-transform:uppercase}.tg b{display:block;font:800 17px var(--hd);text-transform:uppercase}.tg span{font:800 22px var(--hd);color:#111;background:var(--y);padding:0 8px;border-radius:6px}
 .bd{position:absolute;right:20px;top:150px;color:#fff;text-align:left;z-index:3}.bd small{display:block;font-size:13px}.bd b{display:block;font:800 40px var(--hd);color:var(--y);line-height:1.1}.bd span{font-weight:700;font-size:13px}
 .orb{position:absolute;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fffbd0,#ffd21f 45%,#a87c00);box-shadow:0 12px 30px #ffd21f55,inset 0 -6px 12px #0003;display:grid;place-items:center;font:800 28px var(--hd);font-style:normal;color:#111;z-index:3}.o1{right:22%;top:44px}.o2{left:35%;bottom:40px;width:54px;height:54px;font-size:22px}
-.car{transform:scaleX(-1)}.tg{left:auto;right:20px;top:64px}.bd{right:auto;left:41%;top:64px;background:#111;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px #0006;border-left:5px solid var(--y)}.o1{right:auto;left:47%;top:24px}.o2{left:auto;right:12%;bottom:40px}
+.tg{left:auto;right:20px;top:64px}.bd{right:auto;left:41%;top:64px;background:#111;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px #0006;border-left:5px solid var(--y)}.o1{right:auto;left:47%;top:24px}.o2{left:auto;right:12%;bottom:40px}
 @media(max-width:900px){.h2{background:linear-gradient(#ececec 58%,#101010 58%);min-height:0}.h2 .ell,.orb{display:none}.hh{min-height:0;padding-bottom:90px}.ht,.tg,.bd{position:static;width:auto}.ht{padding-top:36px}.car{position:relative;right:auto;bottom:auto;width:100%;margin:10px 0 0}.tg{display:inline-block;margin-top:10px}.bd{margin-top:14px}}
 h1,h2,h3{font-style:italic;font-weight:900}.l1,.l3,.price,.pr,.stat b,.if b,.bd b,.adv b,.fc b,.tg b{font-style:italic;font-weight:900}.fg h4{font-style:normal}
 .fs2 a svg{width:18px;height:18px;fill:currentColor;display:block}
@@ -154,8 +154,8 @@ main>.sec{background-image:radial-gradient(circle at 100% 0,#ffd21f2e,transparen
 /* анимации */
 @keyframes fl{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-18px) rotate(5deg)}}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes drive{from{opacity:0;transform:translateX(180px) scaleX(-1)}to{opacity:1;transform:translateX(0) scaleX(-1)}}
-@keyframes bob{0%,100%{transform:translateY(0) scaleX(-1)}50%{transform:translateY(-8px) scaleX(-1)}}
+@keyframes drive{from{opacity:0;transform:translateX(180px)}to{opacity:1;transform:translateX(0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes road{to{background-position:-120px 0}}
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #ffd21fcc}100%{box-shadow:0 0 0 16px #ffd21f00}}
@@ -214,15 +214,15 @@ details p{margin:12px 0 0}details[open] p{animation:fd .5s ease}@keyframes fd{fr
 /* машина: по центру, заезжает и покачивается, едет при прокрутке */
 :root{--cy:0px}
 @media(min-width:901px){:root{--cy:-50%}.car{top:50%;bottom:auto;right:3%;width:min(58%,720px)}}
-.car{transform:translateY(var(--cy)) scaleX(-1);translate:calc(var(--sy,0)*-.22px) 0;animation:drive 1.6s cubic-bezier(.15,.7,.2,1),bob 4.5s ease-in-out 1.6s infinite}
-@keyframes drive{from{opacity:0;transform:translate(300px,var(--cy)) scaleX(-1)}to{opacity:1;transform:translate(0,var(--cy)) scaleX(-1)}}
-@keyframes bob{0%,100%{transform:translate(0,var(--cy)) scaleX(-1) rotate(0)}50%{transform:translate(0,calc(var(--cy) - 10px)) scaleX(-1) rotate(.5deg)}}
+.car{transform:translateY(var(--cy));translate:calc(var(--sy,0)*-.22px) 0;animation:drive 1.6s cubic-bezier(.15,.7,.2,1),bob 4.5s ease-in-out 1.6s infinite}
+@keyframes drive{from{opacity:0;transform:translate(300px,var(--cy))}to{opacity:1;transform:translate(0,var(--cy))}}
+@keyframes bob{0%,100%{transform:translate(0,var(--cy)) rotate(0)}50%{transform:translate(0,calc(var(--cy) - 10px)) rotate(.5deg)}}
 
 /* ===== v4 ===== */
 .o2{top:auto;left:auto;right:6%;bottom:11%}
 .car{animation:drive .6s cubic-bezier(.2,.8,.2,1),bob 4.5s ease-in-out .6s infinite}
-@keyframes drive{from{opacity:0;transform:translate(110px,var(--cy)) scaleX(-1)}to{opacity:1;transform:translate(0,var(--cy)) scaleX(-1)}}
-@keyframes bob{0%,100%{transform:translate(0,var(--cy)) scaleX(-1) rotate(0)}50%{transform:translate(0,calc(var(--cy) - 6px)) scaleX(-1) rotate(.3deg)}}
+@keyframes drive{from{opacity:0;transform:translate(110px,var(--cy))}to{opacity:1;transform:translate(0,var(--cy))}}
+@keyframes bob{0%,100%{transform:translate(0,var(--cy)) rotate(0)}50%{transform:translate(0,calc(var(--cy) - 6px)) rotate(.3deg)}}
 
 /* ===== v5 ===== */
 .top{max-width:1180px;margin:0 auto;padding:12px 20px;gap:12px;flex-wrap:nowrap}
@@ -244,7 +244,7 @@ details p{margin:12px 0 0}details[open] p{animation:fd .5s ease}@keyframes fd{fr
 
 /* ===== v6 ===== */
 @media(prefers-reduced-motion:reduce){.pill,.call,.orb{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}}
-.car{animation:none!important;translate:none!important;rotate:none!important;transition:none!important;transform:translateY(var(--cy)) scaleX(-1)}
+.car{animation:none!important;translate:none!important;rotate:none!important;transition:none!important;transform:translateY(var(--cy))}
 .h2 .road{left:0;right:0;bottom:22px;height:8px;background:repeating-linear-gradient(90deg,var(--y) 0 60px,transparent 60px 120px);background-size:120px 8px;background-repeat:repeat-x;opacity:.9;animation:road 1s linear infinite}
 #qz{display:flex;flex-direction:column}
 .qp{display:flex;gap:6px;margin-bottom:10px}.qp i{flex:1;height:6px;border-radius:3px;background:#e6e6df;transition:background .4s ease}.qp i.on{background:var(--y)}
@@ -350,3 +350,57 @@ html:has(.mn.open){overflow:hidden}
 .rvc.open>p{display:block}.rvm{background:none;border:0;padding:8px 0 0;font:800 13px var(--hd);color:#8a6d00;cursor:pointer}.rvm:hover{color:#111}
 .rvr{margin-top:14px;padding:12px 14px;border-radius:14px;background:#f3f3f0;font-size:14px}.rvr b{display:block;margin-bottom:4px}.rvr p{margin:0;white-space:pre-line}
 .rvf{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.rvsrc{color:var(--mut);font-size:13px;margin:0 0 18px}
+
+/* ===== v10: кнопки, меню, сведения, мобильная версия ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* соседние кнопки — всегда с отступом, и в ряд, и при переносе */
+.bb{display:flex;flex-wrap:wrap;gap:12px}
+.bb .btn{margin:0;text-align:center}
+@media(max-width:560px){.bb{flex-direction:column;align-items:stretch}.bb .btn{width:100%}}
+/* название рядом с логотипом в открытом бургер-меню */
+.mlg span{display:none}
+@media(max-width:1000px){
+.mn.open>.mlg{top:calc(env(safe-area-inset-top,0px) + 12px);gap:10px;align-items:center;padding:0!important;font:800 17px/1 var(--hd);text-transform:uppercase;white-space:nowrap;border:0;color:var(--ink)}
+.mn.open>.mlg img{height:36px;width:auto}
+.mn.open>.mlg span{display:block}
+.mn.open>.mlg small{display:block;font:600 10px 'MP Sans','Montserrat',Arial,sans-serif;letter-spacing:.5px;text-transform:none;margin-top:4px}
+.mn{padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+}
+/* сведения: сетка не растягивается от содержимого */
+.sv{grid-template-columns:280px minmax(0,1fr)}
+.sv>*,#svbody{min-width:0}
+#svbody{overflow-wrap:anywhere}
+.svw{display:contents}.svt{display:none}
+@media(max-width:1000px){
+.sv{grid-template-columns:minmax(0,1fr)}
+.svw{display:block}
+.svt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:12px 18px;border:0;border-radius:14px;background:var(--y);color:#111;font:800 16px/1.25 var(--hd);text-align:left;cursor:pointer}
+.svt small{display:block;font:700 11px var(--hd);letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+.svt b{display:block;font:inherit}
+.svt:after{content:"";flex:none;width:10px;height:10px;border-right:3px solid #111;border-bottom:3px solid #111;transform:rotate(45deg);margin-top:-5px;transition:transform .3s ease,margin .3s ease}
+.svt[aria-expanded="true"]:after{transform:rotate(-135deg);margin-top:5px}
+#svnav{display:none;flex-direction:column;flex-wrap:nowrap;gap:6px;margin-top:8px}
+#svnav.open{display:flex}
+#svnav a{padding:13px 16px}
+.sv #svbody{margin-top:16px}
+}
+@media(max-width:760px){
+#svbody{padding:18px 16px}
+.sv h3{font-size:18px;line-height:1.25}
+.sv p{font-size:15px}
+/* таблицы превращаются в карточки */
+.sv table.rt,.sv table.rt tbody,.sv table.rt tr,.sv table.rt td{display:block;width:100%;overflow:visible}
+.sv table.rt tr.h{display:none}
+.sv table.rt tr{border:1px solid var(--line);border-radius:14px;padding:0;margin:0 0 12px;background:var(--card);overflow:hidden}
+.sv table.rt td{border:0;border-bottom:1px solid var(--line);padding:10px 14px;font-size:15px;border-radius:0}
+.sv table.rt td:last-child{border-bottom:0}
+.sv table.rt td:before{content:attr(data-l);display:block;margin-bottom:2px;color:var(--mut);font:700 11px var(--hd);letter-spacing:.06em;text-transform:uppercase}
+.sv table.rt td.ph{background:#fff3b0;border-radius:0}
+}
+@media(max-width:560px){
+.w.sec>.sg+h1{font-size:clamp(22px,6.6vw,30px);padding-right:64px}
+}
+
+/* плашка категории не заходит на знак «У» на крыше */
+@media(min-width:901px){.tg{top:14px}}
+@media(min-width:901px) and (max-width:1250px){.tg{top:6px;padding:8px 14px}.car{top:55%}}
