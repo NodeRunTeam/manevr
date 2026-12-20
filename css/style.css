@@ -284,3 +284,20 @@ details p{margin:12px 0 0}details[open] p{animation:fd .5s ease}@keyframes fd{fr
 .qv img.p{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;filter:none}
 .qv span{position:absolute;left:12px;top:12px;z-index:2;background:#111;color:var(--y);font:800 12px var(--hd);padding:6px 10px;border-radius:99px}
 @keyframes vin{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+
+/* ===== v8 ===== */
+/* знаки: отступ от края, ничего не обрезается */
+.sg{top:12px;right:12px;transform:rotate(6deg)}.w>.sg,.w.sec>.sg{right:20px}
+/* шапка: ховеры телефона и логотипа в сжатом виде */
+.mn>.mcall{transition:max-width .5s ease,opacity .35s ease .1s,margin .5s ease,padding .5s ease,background-color .4s ease .07s,color .4s ease .07s}
+.mlg img{transition:opacity .4s ease .07s,transform .4s ease .07s}.mn>.mlg:hover img{opacity:.55;transform:scale(.95)}
+/* фото на главной */
+.wp{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:12px}
+#pick .wp{margin:18px 0 0}
+.pv{position:relative;aspect-ratio:16/9;border-radius:14px;margin-bottom:12px;background:linear-gradient(#f7f7f3,#ebeae2);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.pv:after{content:"";position:absolute;left:0;right:0;bottom:10px;height:3px;background:repeating-linear-gradient(90deg,#d6d5cb 0 24px,transparent 24px 48px)}
+.pv img{height:78%;width:auto;max-width:92%;object-fit:contain;margin-bottom:16px;position:relative;z-index:1;filter:drop-shadow(0 10px 8px #0003);transition:transform .5s ease}
+.card:hover .pv img{transform:scale(1.07)}
+.pv.p img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;filter:none}
+/* страница программ: фото машины на прозрачном фоне */
+.big img{margin:10px 0 -6px;width:100%;height:120px;object-fit:contain;filter:drop-shadow(0 8px 6px #0003)}
