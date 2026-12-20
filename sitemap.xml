@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://manevrplus.ru/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
-<url><loc>https://manevrplus.ru/programs.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/about.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/team.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/reviews.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/tracks.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/contacts.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/blog.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://manevrplus.ru/sveden.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+<url><loc>https://manevr.vercel.app/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
+<url><loc>https://manevr.vercel.app/programs.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+<url><loc>https://manevr.vercel.app/about.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+<url><loc>https://manevr.vercel.app/team.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+<url><loc>https://manevr.vercel.app/reviews.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+<url><loc>https://manevr.vercel.app/tracks.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+<url><loc>https://manevr.vercel.app/contacts.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+<url><loc>https://manevr.vercel.app/blog.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+<url><loc>https://manevr.vercel.app/sveden.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 </urlset>
