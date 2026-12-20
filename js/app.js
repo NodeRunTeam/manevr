@@ -117,3 +117,23 @@ addEventListener('scroll',function(){var y=scrollY,n=Date.now();if(touch&&ly>600
 })();
 
 document.querySelectorAll('.eye-m').forEach(function(b){b.onclick=function(){$('lv').click()}});
+
+/* ===== cookie ===== */
+(function(){var b=$('ck');if(b===DM)return;try{if(localStorage.getItem('ck'))return}catch(e){}
+setTimeout(function(){b.classList.add('show')},1200);
+$('ckb').onclick=function(){b.classList.remove('show');try{localStorage.setItem('ck','1')}catch(e){}}})();
+
+/* ===== отзывы из data/reviews.json ===== */
+(function(){var a=$('rvx'),h=$('rvh');if(a===DM&&h===DM)return;
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function st(n){var s='';for(var i=1;i<=5;i++)s+='<i class="'+(i<=Math.round(n)?'on':'')+'">★</i>';return '<span class="stars" role="img" aria-label="Оценка '+n+' из 5">'+s+'</span>'}
+function fd(s){var d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
+function card(r){var t=r.text||'';return '<article class="rvc"><div class="rvh"><span class="av">'+esc((r.name||'У').trim().charAt(0).toUpperCase())+'</span><div><b>'+esc(r.name||'Ученик')+'</b><small>'+fd(r.date)+'</small></div>'+st(r.rating||5)+'</div><p>'+esc(t)+'</p>'+(t.length>330?'<button type="button" class="rvm">Читать полностью</button>':'')+(r.reply?'<div class="rvr"><b>Ответ автошколы</b><p>'+esc(r.reply)+'</p></div>':'')+'</article>'}
+var YM='https://yandex.ru/maps/org/manevr_plyus/186314052862/';
+fetch('data/reviews.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+if(!d||!d.reviews||!d.reviews.length)return;
+var sum='<div class="rvs">'+(d.rating?'<div class="rn">'+String(d.rating).replace('.',',')+'</div>':'')+'<div class="rt">'+(d.rating?st(d.rating):'')+'<b>Отзывы на Яндекс Картах</b><small>'+(d.count?'Оценок: '+d.count+'. ':'')+(d.updated?'Обновлено '+fd(d.updated)+'.':'')+'</small></div><div class="rvf"><a class="btn" href="'+YM+'reviews/" target="_blank" rel="noopener">Оставить отзыв</a></div></div>';
+function bind(el){el.onclick=function(e){var b=e.target.closest('.rvm');if(!b)return;var c=b.closest('.rvc');c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Свернуть':'Читать полностью'}}
+if(a!==DM){a.innerHTML=sum+'<div class="rvg">'+d.reviews.map(card).join('')+'</div><p class="rvsrc">Отзывы опубликованы на Яндекс Картах, показаны с указанием источника.</p>';bind(a)}
+if(h!==DM){h.innerHTML=sum+'<div class="rvg">'+d.reviews.slice(0,3).map(card).join('')+'</div><p><a class="btn" href="reviews.html">Все отзывы</a></p>';bind(h)}
+}).catch(function(){})})();
