@@ -67,7 +67,7 @@ header{position:static;padding:0;border:0;background:var(--bg)}
 .bg{display:none;margin:8px 20px;background:var(--y);color:#111;border:0;border-radius:10px;padding:10px 16px;font:800 14px var(--hd)}
 .cr{display:block;margin:0;font-size:13px;font-weight:400;color:var(--mut);padding:18px 0 0}.cr a{color:var(--mut)}.cr span{margin:0 8px}.cr b{color:var(--ink);font-weight:600}
 .chips,.tag{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chips span{border:1px solid #555;border-radius:30px;padding:6px 14px;font-size:14px}.chips b{color:var(--y)}.tag span{background:#fff;color:#111;font-weight:700;border-radius:10px;padding:8px 14px;font-size:14px}
-.band{background:var(--y);color:#111}.band .w{display:flex;gap:16px;justify-content:space-between;padding-top:16px;padding-bottom:16px;font:800 13px var(--hd);flex-wrap:wrap;text-transform:uppercase}.stats{margin-top:24px;margin-bottom:24px}
+.band{background:var(--y);color:#111}.band .w{display:flex;gap:16px;justify-content:space-between;padding-top:16px;padding-bottom:16px;font:800 13px var(--hd);flex-wrap:wrap;text-transform:uppercase}.stats{margin-top:24px}
 .lst a{display:flex;justify-content:space-between;padding:16px 8px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}.lst a:after{content:"›";font-size:22px;line-height:1}.lst a:hover{background:var(--y);color:#111}
 .tm{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.pi,.map{background:repeating-linear-gradient(45deg,#ddd 0 12px,#e9e9e4 12px 24px);color:#444}.pi{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
 dialog{border:0;border-radius:22px;padding:26px;background:var(--y);color:#111;max-width:380px;width:92%}dialog::backdrop{background:#000a}
@@ -404,3 +404,14 @@ html:has(.mn.open){overflow:hidden}
 /* плашка категории не заходит на знак «У» на крыше */
 @media(min-width:901px){.tg{top:14px}}
 @media(min-width:901px) and (max-width:1250px){.tg{top:6px;padding:8px 14px}.car{top:55%}}
+
+/* ===== блог ===== */
+.post .w{max-width:860px}.pmeta{color:var(--mut);margin:0 0 18px}.pcover{width:100%;height:auto;border-radius:20px;margin:0 0 26px;aspect-ratio:16/9;object-fit:cover}
+.pbody{font-size:18px;line-height:1.75}.pbody h2{font-size:28px;margin:38px 0 12px}.pbody h3{font-size:22px;margin:30px 0 10px}.pbody h4{font-size:18px;margin:24px 0 8px}
+.pbody p,.pbody ul,.pbody ol{margin:0 0 18px}.pbody ul,.pbody ol{padding-left:24px}.pbody li{margin-bottom:6px}.pbody a{color:#8a6d00;text-decoration:underline}
+.pbody figure{margin:26px 0}.pbody figure img{width:100%;height:auto;border-radius:16px}.pbody figcaption{color:var(--mut);font-size:14px;margin-top:8px;text-align:center}
+.pbody blockquote{margin:26px 0;padding:18px 22px;border-left:5px solid var(--y);background:var(--card);border-radius:0 16px 16px 0}.pbody blockquote p{margin:0}.pbody blockquote cite{display:block;color:var(--mut);font-size:14px;margin-top:8px;font-style:normal}
+.pbody hr{border:0;height:6px;margin:34px 0;background:repeating-linear-gradient(90deg,var(--y) 0 40px,transparent 40px 80px)}
+.pbody mark{background:#ffe680;padding:0 3px;border-radius:3px}.pbody code{background:#ecebe4;padding:2px 6px;border-radius:6px}
+.tw{overflow-x:auto;margin:22px 0}.pbody table{border-collapse:collapse;width:100%}.pbody td,.pbody th{border:1px solid var(--line);padding:10px 12px;text-align:left}.pbody th{background:#f3f3f0}
+.post-card{display:block;text-decoration:none;color:inherit}.post-card small{color:var(--mut)}.post-card b{display:block;margin:6px 0}.post-card p{margin:0;color:var(--mut)}.post .rev{margin-top:10px}.post .bb{margin-top:34px}
